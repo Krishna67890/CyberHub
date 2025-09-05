@@ -1,0 +1,385 @@
+.grayhat-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #ffffff;
+  padding: 2rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Background */
+.background-shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.1;
+  filter: blur(40px);
+}
+
+.shape-1 {
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(45deg, #a3a3a3, #4ade80);
+  top: 10%;
+  left: 10%;
+  animation: float 15s ease-in-out infinite;
+}
+
+.shape-2 {
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(45deg, #a3a3a3, #3b82f6);
+  bottom: 20%;
+  right: 15%;
+  animation: float 12s ease-in-out infinite reverse;
+}
+
+.shape-3 {
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(45deg, #a3a3a3, #f59e0b);
+  top: 50%;
+  left: 80%;
+  animation: float 18s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(180deg); }
+}
+
+.floating-particle {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+.particle-1 { top: 20%; left: 5%; }
+.particle-2 { top: 60%; right: 10%; }
+.particle-3 { bottom: 30%; left: 20%; }
+.particle-4 { top: 40%; right: 5%; }
+
+/* Header Section */
+.header-section {
+  text-align: center;
+  margin: 3rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+.main-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a3a3a3 0%, #ffffff 50%, #a3a3a3 100%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+  margin: 0 0 1rem 0;
+  text-shadow: 0 0 30px rgba(163, 163, 163, 0.5);
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.subtitle {
+  font-size: 1.3rem;
+  opacity: 0.8;
+  margin: 0 0 2rem 0;
+}
+
+.risk-meter {
+  width: 300px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  margin: 2rem auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+  border-radius: 10px;
+  transition: width 2s ease;
+  animation: pulseRisk 2s infinite;
+}
+
+@keyframes pulseRisk {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.meter-label {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 600;
+  color: #f59e0b;
+}
+
+/* Tab Navigation */
+.tab-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+.tab-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(163, 163, 163, 0.3);
+  color: #a3a3a3;
+  padding: 1rem 2rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  font-weight: 600;
+}
+
+.tab-btn:hover {
+  background: rgba(163, 163, 163, 0.2);
+  transform: translateY(-2px);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #a3a3a3, #3b82f6);
+  color: white;
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 5px 20px rgba(59, 130, 246, 0.3);
+}
+
+/* Tab Content */
+.tab-content {
+  margin: 2rem 0;
+  min-height: 400px;
+  position: relative;
+  z-index: 2;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 3rem;
+  color: #a3a3a3;
+  text-shadow: 0 0 20px rgba(163, 163, 163, 0.3);
+}
+
+/* Cards Grid */
+.cards-grid,
+.practices-grid,
+.alternatives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.risk-card,
+.practice-card,
+.alternative-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(163, 163, 163, 0.2);
+  border-radius: 15px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.risk-card::before,
+.practice-card::before,
+.alternative-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(163, 163, 163, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.risk-card:hover::before,
+.practice-card:hover::before,
+.alternative-card:hover::before {
+  left: 100%;
+}
+
+.risk-card:hover,
+.practice-card:hover,
+.alternative-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-color: rgba(163, 163, 163, 0.4);
+}
+
+.risk-card h3,
+.practice-card h3,
+.alternative-card h3 {
+  color: #a3a3a3;
+  margin-top: 0;
+  font-size: 1.3rem;
+}
+
+.risk-details {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.penalty {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.law {
+  color: #3b82f6;
+  font-style: italic;
+}
+
+/* Platforms Tags */
+.platforms {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.platform-tag,
+.cert-tag,
+.venue-tag {
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.platform-tag {
+  background: rgba(74, 222, 128, 0.2);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.cert-tag {
+  background: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.venue-tag {
+  background: rgba(168, 85, 247, 0.2);
+  color: #a855f7;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+/* Warning Section */
+.warning-section {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(239, 68, 68, 0.1));
+  border: 2px solid rgba(245, 158, 11, 0.3);
+  border-radius: 15px;
+  padding: 2rem;
+  margin: 3rem 0;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.warning-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+.warning-content h3 {
+  color: #f59e0b;
+  margin: 0 0 1rem 0;
+}
+
+/* CTA Section */
+.cta-section {
+  text-align: center;
+  margin: 4rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.cta-btn {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta-btn.primary {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  color: white;
+}
+
+.cta-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #a3a3a3;
+  border: 2px solid rgba(163, 163, 163, 0.3);
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 2.5rem;
+  }
+  
+  .tab-navigation {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .cards-grid,
+  .practices-grid,
+  .alternatives-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Scroll Animations */
+.risk-card,
+.practice-card,
+.alternative-card {
+  opacity: 0;
+  transform: translateY(100px) scale(0.8);
+}

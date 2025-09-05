@@ -1,0 +1,152 @@
+/* AnimatedBackground.module.css */
+.animatedBackground {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a0a23 0%, #1c1c4c 100%);
+  perspective: 1000px;
+}
+
+/* Grid points */
+.gridPoint {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(0, 255, 157, 0.7);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+}
+
+/* Connection lines */
+.connectionLine {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(0, 255, 157, 0.5) 50%, 
+    transparent 100%);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* Floating shapes */
+.floatingCircle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(1px);
+}
+
+.floatingSquare {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(1px);
+  transform-origin: center;
+}
+
+.floatingTriangle {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(1px);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  transform-origin: center;
+}
+
+.floatingHexagon {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(1px);
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  transform-origin: center;
+}
+
+/* Binary rain */
+.binaryColumn {
+  position: absolute;
+  top: -100px;
+  pointer-events: none;
+}
+
+.binaryChar {
+  position: absolute;
+  color: rgba(0, 255, 157, 0.7);
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: bold;
+  opacity: 0.8;
+  text-shadow: 0 0 5px rgba(0, 255, 157, 0.5);
+  transition: opacity 0.3s ease;
+}
+
+.binaryChar:nth-child(odd) {
+  color: rgba(0, 157, 255, 0.7);
+  text-shadow: 0 0 5px rgba(0, 157, 255, 0.5);
+}
+
+.binaryChar:nth-child(3n) {
+  color: rgba(157, 0, 255, 0.7);
+  text-shadow: 0 0 5px rgba(157, 0, 255, 0.5);
+}
+
+/* Pulse effect */
+.pulseEffect {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 255, 157, 0.8) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Scan line */
+.scanLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(0, 255, 157, 0.7) 50%, 
+    transparent 100%);
+  box-shadow: 0 0 15px rgba(0, 255, 157, 0.5);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Add some subtle noise texture */
+.animatedBackground::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .gridPoint {
+    width: 4px;
+    height: 4px;
+  }
+  
+  .binaryChar {
+    font-size: 12px;
+  }
+  
+  .floatingCircle,
+  .floatingSquare,
+  .floatingTriangle,
+  .floatingHexagon {
+    transform: scale(0.8);
+  }
+}

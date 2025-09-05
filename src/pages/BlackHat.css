@@ -1,0 +1,255 @@
+.blackhat-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+  color: #ffffff;
+  padding: 2rem 0;
+}
+
+/* Warning Banner */
+.warning-banner {
+  background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+  border: 2px solid #ff6b6b;
+  border-radius: 15px;
+  padding: 2rem;
+  margin: 2rem 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.3);
+}
+
+.warning-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.4) 0%, transparent 70%);
+  animation: rotateGlow 10s linear infinite;
+}
+
+@keyframes rotateGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.warning-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.warning-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.warning-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.warning-subtitle {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Legal Section */
+.legal-section {
+  margin: 3rem 0;
+}
+
+.legal-title {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #ff6b6b;
+}
+
+.legal-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.legal-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  border-radius: 10px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.legal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+}
+
+.legal-card h3 {
+  color: #ff6b6b;
+  margin-top: 0;
+}
+
+.legal-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.legal-card li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 107, 107, 0.2);
+}
+
+.legal-card li:last-child {
+  border-bottom: none;
+}
+
+/* Protection Section */
+.protection-section {
+  margin: 3rem 0;
+}
+
+.protection-title {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #4ade80;
+}
+
+.protection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.protection-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.protection-card:hover {
+  background: rgba(74, 222, 128, 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px rgba(74, 222, 128, 0.2);
+}
+
+.protection-card h4 {
+  color: #4ade80;
+  margin: 0 0 1rem 0;
+}
+
+/* Emergency Section */
+.emergency-section {
+  margin: 3rem 0;
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid #ff6b6b;
+  border-radius: 15px;
+  padding: 2rem;
+}
+
+.emergency-title {
+  color: #ff6b6b;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.emergency-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.emergency-step {
+  text-align: center;
+  padding: 1rem;
+}
+
+.step-number {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  background: #ff6b6b;
+  color: white;
+  border-radius: 50%;
+  line-height: 40px;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+/* Ethical Section */
+.ethical-section {
+  text-align: center;
+  margin: 3rem 0;
+  padding: 2rem;
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid #4ade80;
+  border-radius: 15px;
+}
+
+.ethical-title {
+  color: #4ade80;
+  margin-bottom: 1rem;
+}
+
+.ethical-text {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.ethical-button {
+  background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ethical-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(74, 222, 128, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .warning-title {
+    font-size: 1.8rem;
+  }
+  
+  .legal-cards,
+  .protection-grid,
+  .emergency-steps {
+    grid-template-columns: 1fr;
+  }
+  
+  .warning-banner {
+    padding: 1.5rem;
+  }
+}
+
+/* Scroll Animations */
+.protection-card,
+.legal-card,
+.emergency-step {
+  opacity: 0;
+  transform: translateY(50px);
+}

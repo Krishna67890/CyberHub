@@ -1,0 +1,275 @@
+.scriptkidies-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  color: white;
+  font-family: 'Courier New', monospace;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.code-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0.1;
+}
+
+.floating-code {
+  position: absolute;
+  color: #00ff00;
+  font-size: 18px;
+  font-family: 'Courier New', monospace;
+  opacity: 0.7;
+}
+
+.floating-code:nth-child(1) {
+  top: 10%;
+  left: 5%;
+}
+
+.floating-code:nth-child(2) {
+  top: 30%;
+  right: 10%;
+}
+
+.floating-code:nth-child(3) {
+  bottom: 20%;
+  left: 15%;
+}
+
+.tool-icon {
+  position: absolute;
+  font-size: 32px;
+  z-index: 1;
+  opacity: 0.7;
+}
+
+.icon-1 {
+  top: 15%;
+  right: 15%;
+}
+
+.icon-2 {
+  top: 40%;
+  left: 10%;
+}
+
+.icon-3 {
+  bottom: 25%;
+  right: 20%;
+}
+
+.cursor-icon {
+  position: absolute;
+  font-size: 28px;
+  bottom: 15%;
+  left: 5%;
+  z-index: 1;
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 40px 0;
+}
+
+.main-title {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  color: #cccccc;
+  min-height: 40px;
+}
+
+.risk-meter {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 20px;
+  padding: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+  border: 1px solid #ff0000;
+}
+
+.meter-fill {
+  height: 20px;
+  background: linear-gradient(90deg, #ff0000 0%, #ff5500 100%);
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.meter-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  animation: meter-glow 2s infinite;
+}
+
+@keyframes meter-glow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.meter-label {
+  font-weight: bold;
+  color: #ff0000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tab-navigation {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.tab-btn {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #444;
+  color: #ccc;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+  background: rgba(0, 0, 0, 0.5);
+  border-color: #00ffff;
+  color: #00ffff;
+}
+
+.tab-btn.active {
+  background: rgba(0, 255, 255, 0.2);
+  border-color: #00ffff;
+  color: #00ffff;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.tab-content {
+  margin-bottom: 60px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+}
+
+.consequences-grid, .laws-grid, .tools-grid, .advice-grid, .cases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.consequence-card, .law-card, .tool-card, .advice-card, .case-card {
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid #333;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.consequence-card:hover, .law-card:hover, .tool-card:hover, .advice-card:hover, .case-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+}
+
+.critical-warning {
+  background: rgba(255, 0, 0, 0.3);
+  border: 2px solid #ff0000;
+  border-radius: 15px;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.warning-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, rgba(255, 0, 0, 0.5) 0%, transparent 70%);
+  z-index: 1;
+}
+
+.warning-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.warning-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.warning-content h3 {
+  color: #ff0000;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 2rem;
+}
+
+.warning-content p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 2.5rem;
+  }
+  
+  .subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .tab-navigation {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .tab-btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  
+  .consequences-grid, .laws-grid, .tools-grid, .advice-grid, .cases-grid {
+    grid-template-columns: 1fr;
+  }
+}
